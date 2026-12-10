@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeri Digital TAS Matematika Industri - MR 451</title>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        :root {
+            --bg: #0b0f19;
+            --card: #131b2e;
+            --border: #1e293b;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --accent: #38bdf8;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+        .container { max-width: 1150px; margin: 0 auto; }
+        header {
+            text-align: center;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 2rem;
+        }
+        header h1 { font-size: 1.9rem; color: var(--accent); margin-bottom: 0.5rem; }
+        header p { color: var(--muted); font-size: 0.95rem; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem; }
+        @media (max-width: 850px) { .grid-2 { grid-template-columns: 1fr; } }
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+        .card h2 { font-size: 1.2rem; color: var(--accent); margin-bottom: 1rem; }
+        .formula-box {
+            background: #080c14;
+            padding: 1rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 0.8rem 0;
+            border-left: 3px solid var(--accent);
+        }
+        .gallery-img {
+            width: 100%;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            margin-bottom: 1rem;
+        }
+        .simulator {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 1.5rem;
+            align-items: center;
+        }
+        @media (max-width: 850px) { .simulator { grid-template-columns: 1fr; } }
+        .control-group { margin-bottom: 0.9rem; }
+        .control-group label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: var(--muted);
+            margin-bottom: 0.3rem;
+        }
+        input[type="range"] { width: 100%; accent-color: var(--accent); }
+        .presets { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+        button {
+            background: #1e293b;
+            color: var(--text);
+            border: 1px solid #334155;
+            padding: 0.45rem 0.8rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: 0.2s;
+        }
+        button:hover { background: var(--accent); color: #0b0f19; font-weight: 600; }
+        canvas {
+            width: 100%;
+            height: 440px;
+            background: #080c14;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+        table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; font-size: 0.9rem; }
+        th, td { padding: 0.65rem; border-bottom: 1px solid var(--border); text-align: left; }
+        th { color: var(--accent); }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>Galeri Digital: Eksplorasi Kurva Hypocycloid Termodifikasi</h1>
+        <p>Tes Akhir Semester (TAS) Matematika Industri – MR 451 | Program Studi Matematika, FSM – UKSW</p>
+        <p style="margin-top:0.3rem; font-size:0.85rem;">Dosen Pengampu: Prof. Dr. Hanna Arini Parhusip, M.Sc.nat</p>
+    </header>
+
+    <div class="card" style="margin-bottom: 2rem;">
+        <h2>1. Hasil Eksplorasi Visual (Output Program Python)</h2>
+        <img src="preview_hypocycloid_artistik.png" alt="Hasil Eksplorasi Hypocycloid" class="gallery-img">
+        <table>
+            <thead>
+                <tr>
+                    <th>Variasi Desain</th>
+                    <th>Parameter (R, r, d, A, n)</th>
+                    <th>Putaran</th>
+                    <th>Interpretasi Geometris</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Bentuk Dasar (Pembanding)</td>
+                    <td>(7, 2, 2.0, 0.00, 0)</td>
+                    <td>2</td>
+                    <td>Bintang 7 sudut lancip standar tanpa modulasi.</td>
+                </tr>
+                <tr>
+                    <td>Variasi 1: Rosette Batik Kawung</td>
+                    <td>(12, 5, 4.8, 0.35, 12)</td>
+                    <td>5</td>
+                    <td>Anyaman kelopak melengkung menyerupai motif batik kawung modern.</td>
+                </tr>
+                <tr>
+                    <td>Variasi 2: Mandala Spiro-Star</td>
+                    <td>(17, 7, 6.5, 0.28, 17)</td>
+                    <td>7</td>
+                    <td>Cincin anyaman pusat rapat dengan 17 pancaran radial simetris.</td>
+                </tr>
+                <tr>
+                    <td>Variasi 3: Kristal Harmonik 3D-Illusion</td>
+                    <td>(21, 8, 7.8, 0.40, 21)</td>
+                    <td>8</td>
+                    <td>Interferensi gelombang tinggi menciptakan efek kedalaman 3D.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="card" style="margin-bottom: 2rem;">
+        <h2>2. Simulator Interaktif Real-Time</h2>
+        <div class="simulator">
+            <div>
+                <div class="control-group">
+                    <label><span>Jari-jari Lingkaran Besar (R)</span><strong id="valR">17</strong></label>
+                    <input type="range" id="R" min="3" max="30" step="1" value="17">
+                </div>
+                <div class="control-group">
+                    <label><span>Jari-jari Lingkaran Kecil (r)</span><strong id="valr">7</strong></label>
+                    <input type="range" id="r" min="1" max="15" step="1" value="7">
+                </div>
+                <div class="control-group">
+                    <label><span>Eksentrisitas (d)</span><strong id="vald">6.5</strong></label>
+                    <input type="range" id="d" min="0.5" max="15" step="0.1" value="6.5">
+                </div>
+                <div class="control-group">
+                    <label><span>Amplitudo Modulasi (A)</span><strong id="valA">0.28</strong></label>
+                    <input type="range" id="A" min="0" max="0.6" step="0.01" value="0.28">
+                </div>
+                <div class="control-group">
+                    <label><span>Frekuensi Harmonik (n)</span><strong id="valn">17</strong></label>
+                    <input type="range" id="n" min="0" max="30" step="1" value="17">
+                </div>
+                <div class="control-group">
+                    <label><span>Jumlah Putaran (Cycles)</span><strong id="valC">7</strong></label>
+                    <input type="range" id="cycles" min="1" max="12" step="1" value="7">
+                </div>
+                <div class="presets">
+                    <button onclick="setPreset(7,2,2,0,0,2)">Dasar</button>
+                    <button onclick="setPreset(12,5,4.8,0.35,12,5)">Variasi 1</button>
+                    <button onclick="setPreset(17,7,6.5,0.28,17,7)">Variasi 2</button>
+                    <button onclick="setPreset(21,8,7.8,0.40,21,8)">Variasi 3</button>
+                </div>
+            </div>
+            <canvas id="canvas" width="700" height="440"></canvas>
+        </div>
+    </div>
+
+    <div class="grid-2">
+        <div class="card">
+            <h2>3. Model Matematika Inovatif</h2>
+            <p>Modifikasi persamaan parametrik hypocycloid dengan faktor eksentrisitas \(d\) dan operator modulasi amplitudo harmonik \(M(	heta) = 1 + A\cos(n	heta)\):</p>
+            <div class="formula-box">
+                $$x_{mod}(	heta) = ig(1 + A\cos(n	heta)ig) \left[ (R - r)\cos(	heta) + d\cos\left(rac{R - r}{r}	hetaight) ight]$$
+                $$y_{mod}(	heta) = ig(1 + A\cos(n	heta)ig) \left[ (R - r)\sin(	heta) - d\sin\left(rac{R - r}{r}	hetaight) ight]$$
+            </div>
+        </div>
+        <div class="card">
+            <h2>4. Aplikasi Industri & Edukasi</h2>
+            <ul style="padding-left: 1.2rem; color: var(--muted);">
+                <li style="margin-bottom:0.5rem;"><strong style="color:var(--text);">Industri Tekstil & Batik:</strong> Adaptasi motif batik kawung dan ornamen digital printing.</li>
+                <li style="margin-bottom:0.5rem;"><strong style="color:var(--text);">Manufaktur CNC & Laser Cutting:</strong> Ekspor kurva vektor untuk partisi dekoratif kayu/akrilik.</li>
+                <li><strong style="color:var(--text);">Media Edukasi STEAM:</strong> Visualisasi interaktif fungsi trigonometri dan rasio simetri.</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<script>
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const ids = ['R', 'r', 'd', 'A', 'n', 'cycles'];
+
+    function setPreset(R, r, d, A, n, cycles) {
+        document.getElementById('R').value = R;
+        document.getElementById('r').value = r;
+        document.getElementById('d').value = d;
+        document.getElementById('A').value = A;
+        document.getElementById('n').value = n;
+        document.getElementById('cycles').value = cycles;
+        draw();
+    }
+
+    function draw() {
+        const R = parseFloat(document.getElementById('R').value);
+        const r = parseFloat(document.getElementById('r').value);
+        const d = parseFloat(document.getElementById('d').value);
+        const A = parseFloat(document.getElementById('A').value);
+        const n = parseFloat(document.getElementById('n').value);
+        const cycles = parseInt(document.getElementById('cycles').value);
+
+        ids.forEach(id => document.getElementById('val' + id).textContent = document.getElementById(id).value);
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const points = 4000;
+        const maxTheta = 2 * Math.PI * cycles;
+        const coords = [];
+        let maxCoord = 0;
+
+        for (let i = 0; i <= points; i++) {
+            const theta = (i / points) * maxTheta;
+            const M = 1 + A * Math.cos(n * theta);
+            const ratio = (R - r) / r;
+            const x = M * ((R - r) * Math.cos(theta) + d * Math.cos(ratio * theta));
+            const y = M * ((R - r) * Math.sin(theta) - d * Math.sin(ratio * theta));
+            coords.push({x, y, t: i / points});
+            maxCoord = Math.max(maxCoord, Math.abs(x), Math.abs(y));
+        }
+
+        const scale = (Math.min(canvas.width, canvas.height) * 0.43) / (maxCoord || 1);
+        const cx = canvas.width / 2;
+        const cy = canvas.height / 2;
+
+        for (let i = 1; i < coords.length; i++) {
+            ctx.beginPath();
+            ctx.moveTo(cx + coords[i-1].x * scale, cy - coords[i-1].y * scale);
+            ctx.lineTo(cx + coords[i].x * scale, cy - coords[i].y * scale);
+            const hue = (coords[i].t * 320 + 180) % 360;
+            ctx.strokeStyle = `hsla(${hue}, 90%, 60%, 0.85)`;
+            ctx.lineWidth = 1.4;
+            ctx.stroke();
+        }
+    }
+
+    ids.forEach(id => document.getElementById(id).addEventListener('input', draw));
+    draw();
+</script>
+</body>
+</html>
